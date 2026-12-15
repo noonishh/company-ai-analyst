@@ -28,60 +28,45 @@ st.set_page_config(
 # ДИЗАЙН
 # --------------------------------------------------
 
+
 st.markdown("""
 <style>
 
-/* Цвета проекта */
-:root {
-    --olive-bg: #F0F0E7;
-    --olive: #59634C;
-    --light-olive: #E2E8D9;
-    --blue: #DCE7F0;
-    --blue-text: #7183A0;
-    --brown: #3B3028;
-}
-
-/* Фон свободных областей */
+/* Основной фон — возвращаем оливковый */
 .stApp {
-    background-color: var(--brown) !important;
-    color: var(--olive);
+    background-color: #F0F0E7 !important;
+    color: #59634C;
 }
 
-/* Основная рабочая область */
-[data-testid="stAppViewContainer"] {
-    background-color: var(--brown) !important;
-}
-
+[data-testid="stAppViewContainer"],
 [data-testid="stMain"] {
-    background-color: var(--brown) !important;
+    background-color: #F0F0E7 !important;
 }
 
-/* Уменьшенные отступы на компьютере */
+/* Отступы сверху и снизу — около 1 см */
 .block-container,
 [data-testid="stMainBlockContainer"] {
     max-width: 1450px;
-    padding-top: 2px !important;
-    padding-bottom: 2px !important;
+    padding-top: 38px !important;
+    padding-bottom: 38px !important;
     padding-left: 2rem;
     padding-right: 2rem;
-    background-color: var(--olive-bg) !important;
+    background-color: #F0F0E7 !important;
 }
 
 /* Верхняя панель */
 header[data-testid="stHeader"] {
-    background-color: var(--brown) !important;
-    height: 2px !important;
-    min-height: 2px !important;
+    background: #F0F0E7 !important;
 }
 
 /* Нижняя панель */
 [data-testid="stBottom"] {
-    background-color: var(--brown) !important;
+    background: #F0F0E7 !important;
 }
 
 /* Заголовки */
 h1, h2, h3 {
-    color: var(--olive) !important;
+    color: #59634C !important;
     font-weight: 650 !important;
 }
 
@@ -99,14 +84,14 @@ h3 {
 
 /* Обычный текст */
 p, label, li {
-    color: var(--olive);
+    color: #59634C;
     font-size: 16px;
     line-height: 1.6;
 }
 
 /* Карточки показателей */
 [data-testid="stMetric"] {
-    background: var(--light-olive) !important;
+    background: #E2E8D9 !important;
     border: 1px solid #D2DACB !important;
     border-radius: 20px !important;
     padding: 20px !important;
@@ -114,34 +99,32 @@ p, label, li {
 }
 
 [data-testid="stMetricValue"] {
-    color: var(--olive) !important;
+    color: #59634C !important;
     font-weight: 750 !important;
 }
 
 [data-testid="stMetricLabel"] {
-    color: var(--blue-text) !important;
+    color: #7183A0 !important;
 }
 
 /* Кнопки */
 .stButton > button {
-    background: var(--blue) !important;
-    color: var(--olive) !important;
+    background: #DCE7F0 !important;
+    color: #59634C !important;
     border: 1px solid #C5D5E3 !important;
     border-radius: 16px !important;
     min-height: 54px !important;
     padding: 10px 18px !important;
     font-size: 16px !important;
     font-weight: 600 !important;
-    transition: all 0.2s ease;
 }
 
 .stButton > button:hover {
     background: #C9DCEB !important;
     border-color: #AFC5D8 !important;
-    transform: translateY(-2px);
 }
 
-/* Карточки и контейнеры */
+/* Карточки */
 [data-testid="stVerticalBlockBorderWrapper"] {
     background: rgba(226, 232, 217, 0.55);
     border-radius: 22px;
@@ -161,41 +144,44 @@ hr {
 
 /* Поле Gemini */
 [data-testid="stChatInput"] {
-    background: var(--blue) !important;
-    border: 2px solid #B9CCDD !important;
+    background: #DCE7F0 !important;
+    border: 1px solid #B9CCDD !important;
     border-radius: 20px !important;
     padding: 5px !important;
     min-height: 68px !important;
+    box-shadow: none !important;
 }
 
-/* Текст внутри поля */
+/* Внутреннее поле */
 [data-testid="stChatInput"] textarea {
-    background: var(--olive) !important;
-    color: var(--blue) !important;
+    background: #59634C !important;
+    color: #DCE7F0 !important;
     border-radius: 14px !important;
     font-size: 18px !important;
     min-height: 52px !important;
     padding: 12px 14px !important;
     outline: none !important;
     box-shadow: none !important;
+    border: 1px solid transparent !important;
 }
 
-/* Подсказка в поле */
+/* Подсказка */
 [data-testid="stChatInput"] textarea::placeholder {
-    color: var(--blue) !important;
+    color: #DCE7F0 !important;
     opacity: 1 !important;
     font-size: 17px !important;
 }
 
-/* Белая подсветка при нажатии */
+/* Тонкая белая обводка при нажатии */
 [data-testid="stChatInput"]:focus-within {
-    border: 2px solid #FFFFFF !important;
-    box-shadow: 0 0 0 2px #FFFFFF !important;
+    border: 1px solid #FFFFFF !important;
+    box-shadow: 0 0 0 1px #FFFFFF !important;
 }
 
-[data-testid="stChatInput"] textarea:focus {
+/* Убираем красные контуры у элементов поля */
+[data-testid="stChatInput"] *:focus,
+[data-testid="stChatInput"] *:focus-visible {
     outline: none !important;
-    box-shadow: none !important;
 }
 
 /* Сообщения чата */
@@ -251,6 +237,7 @@ hr {
 
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # --------------------------------------------------
