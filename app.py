@@ -31,29 +31,57 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* Основной фон */
-.stApp {
-    background-color: #F0F0E7;
-    color: #59634C;
+/* Цвета проекта */
+:root {
+    --olive-bg: #F0F0E7;
+    --olive: #59634C;
+    --light-olive: #E2E8D9;
+    --blue: #DCE7F0;
+    --blue-text: #7183A0;
+    --brown: #3B3028;
 }
 
-/* Основная область */
-.block-container {
+/* Фон свободных областей */
+.stApp {
+    background-color: var(--brown) !important;
+    color: var(--olive);
+}
+
+/* Основная рабочая область */
+[data-testid="stAppViewContainer"] {
+    background-color: var(--brown) !important;
+}
+
+[data-testid="stMain"] {
+    background-color: var(--brown) !important;
+}
+
+/* Уменьшенные отступы на компьютере */
+.block-container,
+[data-testid="stMainBlockContainer"] {
     max-width: 1450px;
-    padding-top: 14px !important;
-    padding-bottom: 14px !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
     padding-left: 2rem;
     padding-right: 2rem;
+    background-color: var(--olive-bg) !important;
 }
 
 /* Верхняя панель */
 header[data-testid="stHeader"] {
-    background: #F0F0E7 !important;
+    background-color: var(--brown) !important;
+    height: 2px !important;
+    min-height: 2px !important;
+}
+
+/* Нижняя панель */
+[data-testid="stBottom"] {
+    background-color: var(--brown) !important;
 }
 
 /* Заголовки */
 h1, h2, h3 {
-    color: #59634C !important;
+    color: var(--olive) !important;
     font-weight: 650 !important;
 }
 
@@ -71,14 +99,14 @@ h3 {
 
 /* Обычный текст */
 p, label, li {
-    color: #59634C;
+    color: var(--olive);
     font-size: 16px;
     line-height: 1.6;
 }
 
 /* Карточки показателей */
 [data-testid="stMetric"] {
-    background: #E2E8D9 !important;
+    background: var(--light-olive) !important;
     border: 1px solid #D2DACB !important;
     border-radius: 20px !important;
     padding: 20px !important;
@@ -86,18 +114,18 @@ p, label, li {
 }
 
 [data-testid="stMetricValue"] {
-    color: #59634C !important;
+    color: var(--olive) !important;
     font-weight: 750 !important;
 }
 
 [data-testid="stMetricLabel"] {
-    color: #7183A0 !important;
+    color: var(--blue-text) !important;
 }
 
 /* Кнопки */
 .stButton > button {
-    background: #DCE7F0 !important;
-    color: #59634C !important;
+    background: var(--blue) !important;
+    color: var(--olive) !important;
     border: 1px solid #C5D5E3 !important;
     border-radius: 16px !important;
     min-height: 54px !important;
@@ -133,7 +161,7 @@ hr {
 
 /* Поле Gemini */
 [data-testid="stChatInput"] {
-    background: #DCE7F0 !important;
+    background: var(--blue) !important;
     border: 2px solid #B9CCDD !important;
     border-radius: 20px !important;
     padding: 5px !important;
@@ -142,8 +170,8 @@ hr {
 
 /* Текст внутри поля */
 [data-testid="stChatInput"] textarea {
-    background: #59634C !important;
-    color: #DCE7F0 !important;
+    background: var(--olive) !important;
+    color: var(--blue) !important;
     border-radius: 14px !important;
     font-size: 18px !important;
     min-height: 52px !important;
@@ -154,7 +182,7 @@ hr {
 
 /* Подсказка в поле */
 [data-testid="stChatInput"] textarea::placeholder {
-    color: #DCE7F0 !important;
+    color: var(--blue) !important;
     opacity: 1 !important;
     font-size: 17px !important;
 }
@@ -180,7 +208,8 @@ hr {
 /* Телефон */
 @media (max-width: 768px) {
 
-    .block-container {
+    .block-container,
+    [data-testid="stMainBlockContainer"] {
         padding-left: 1rem !important;
         padding-right: 1rem !important;
         padding-top: 12px !important;
@@ -262,7 +291,6 @@ st.divider()
 
 # --------------------------------------------------
 # ГЛАВНАЯ ПАНЕЛЬ
-# ДВЕ РАВНЫЕ КОЛОНКИ
 # --------------------------------------------------
 
 left_col, right_col = st.columns(2, gap="large")
