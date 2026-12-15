@@ -2,6 +2,8 @@
 import streamlit as st
 st.markdown("""
 <style>
+
+/* Розовые овальные кнопки */
 .stButton button {
     border-radius: 50px !important;
     background-color: #F8BBD0 !important;
@@ -11,18 +13,22 @@ st.markdown("""
     font-weight: bold !important;
 }
 
+/* Кнопки при наведении */
 .stButton button:hover {
     background-color: #F48FB1 !important;
     color: #49313B !important;
 }
 
+/* Голубые карточки */
 [data-testid="stMetric"] {
-    background-color: #E1F5FE;
-    border: 1px solid #B3E5FC;
-    border-radius: 22px;
-    padding: 18px;
+    background-color: #E1F5FE !important;
+    border: 1px solid #B3E5FC !important;
+    border-radius: 22px !important;
+    padding: 18px !important;
+    box-shadow: 0 4px 12px rgba(120, 160, 180, 0.12);
 }
 
+/* Чёткие цифры */
 [data-testid="stMetricValue"] {
     color: #263746 !important;
     font-weight: 700 !important;
@@ -32,24 +38,17 @@ st.markdown("""
     color: #455A64 !important;
 }
 
+/* Заголовки */
 h1, h2, h3 {
-    color: #AD6683;
-}/* Красивые карточки */
-div[data-testid="stMetric"] {
-    box-shadow: 0 4px 12px rgba(120, 160, 180, 0.12);
-    transition: 0.2s ease;
-}
-
-/* Карточки при наведении */
-div[data-testid="stMetric"]:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px rgba(120, 160, 180, 0.2);
+    color: #AD6683 !important;
 }
 
 /* Разделители */
 hr {
-    border-color: #F8BBD0;
-}</style>
+    border-color: #F8BBD0 !important;
+}
+
+</style>
 """, unsafe_allow_html=True)
 import pandas as pd
 
