@@ -267,6 +267,43 @@ div[data-testid="stBottom"] {
     outline: none !important;
     box-shadow: none !important;
 }
+/* Делаем нижнюю панель компактнее */
+div[data-testid="stBottom"] {
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+}
+
+/* Уменьшаем внешнюю голубую рамку */
+[data-testid="stChatInput"] {
+    min-height: 48px !important;
+    padding: 2px !important;
+    border: 1px solid rgba(255, 255, 255, 0.65) !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+}
+
+/* Уменьшаем само поле ввода */
+[data-testid="stChatInput"] textarea {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 7px 12px !important;
+    font-size: 15px !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Убираем красную подсветку при нажатии */
+[data-testid="stChatInput"]:focus-within {
+    border: 1px solid rgba(255, 255, 255, 0.65) !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+[data-testid="stChatInput"] *:focus,
+[data-testid="stChatInput"] *:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
