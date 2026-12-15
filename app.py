@@ -195,6 +195,28 @@ hr {
     }
 }
 
+/* Убираем лишние пустые области сверху и снизу */
+[data-testid="stAppViewBlockContainer"] {
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+}
+
+[data-testid="stMainBlockContainer"] {
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+}
+
+/* Убираем лишнее пространство над содержимым */
+[data-testid="stHeader"] {
+    background: transparent !important;
+    height: 0px !important;
+}
+
+/* Нижняя область */
+[data-testid="stBottom"] {
+    background: transparent !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
