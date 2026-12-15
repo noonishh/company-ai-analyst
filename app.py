@@ -195,27 +195,26 @@ hr {
     }
 }
 
-/* Убираем лишние пустые области сверху и снизу */
-[data-testid="stAppViewBlockContainer"] {
-    padding-top: 0px !important;
-    padding-bottom: 0px !important;
-}
 
+/* Одинаковые небольшие отступы сверху и снизу */
 [data-testid="stMainBlockContainer"] {
-    padding-top: 0px !important;
-    padding-bottom: 0px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
 }
 
-/* Убираем лишнее пространство над содержимым */
-[data-testid="stHeader"] {
-    background: transparent !important;
-    height: 0px !important;
-}
-
-/* Нижняя область */
+/* Дополнительное пространство внизу */
 [data-testid="stBottom"] {
+    padding-bottom: 12px !important;
     background: transparent !important;
 }
+
+/* Верхняя панель */
+[data-testid="stHeader"] {
+    height: 12px !important;
+    min-height: 12px !important;
+    background: transparent !important;
+}
+
 
 </style>
 """, unsafe_allow_html=True)
