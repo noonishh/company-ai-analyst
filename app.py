@@ -234,7 +234,39 @@ hr {
         min-height: 54px !important;
     }
 }
+/* Верхний выступ: тёмно-коричневый и уменьшенный */
+header[data-testid="stHeader"] {
+    background: #3B3028 !important;
+    height: 24px !important;
+    min-height: 24px !important;
+}
 
+/* Нижний отступ: тот же цвет, меньше высота */
+div[data-testid="stBottom"] {
+    background: #3B3028 !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+}
+
+/* Тонкая рамка поля AI */
+[data-testid="stChatInput"] {
+    border: 1px solid #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+/* Убираем красную подсветку при нажатии */
+[data-testid="stChatInput"]:focus-within {
+    border: 1px solid #FFFFFF !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+[data-testid="stChatInput"] *,
+[data-testid="stChatInput"] *:focus,
+[data-testid="stChatInput"] *:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
