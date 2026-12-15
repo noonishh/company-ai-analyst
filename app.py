@@ -104,23 +104,46 @@ hr {
     overflow: hidden;
 }
 
-/* Чат Gemini */
+
+/* Компактное поле Gemini */
 [data-testid="stChatInput"] {
     background: #DCE7F0 !important;
     border: 2px solid #B9CCDD !important;
     border-radius: 20px !important;
+    padding: 5px !important;
+    min-height: 68px !important;
 }
 
+/* Большой текст в поле */
 [data-testid="stChatInput"] textarea {
     background: #59634C !important;
     color: #DCE7F0 !important;
     border-radius: 14px !important;
+    font-size: 18px !important;
+    min-height: 52px !important;
+    padding: 12px 14px !important;
+    outline: none !important;
+    box-shadow: none !important;
 }
 
+/* Подсказка */
 [data-testid="stChatInput"] textarea::placeholder {
     color: #DCE7F0 !important;
-    opacity: 0.85;
+    opacity: 1 !important;
+    font-size: 17px !important;
 }
+
+/* Белая подсветка при нажатии */
+[data-testid="stChatInput"]:focus-within {
+    border: 2px solid #FFFFFF !important;
+    box-shadow: 0 0 0 2px #FFFFFF !important;
+}
+
+[data-testid="stChatInput"] textarea:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
 
 /* Сообщения чата */
 [data-testid="stChatMessage"] {
