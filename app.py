@@ -31,10 +31,10 @@ st.markdown("""
     color: #59634C;
 }
 
-/* Основной контейнер */
+/* Компактные отступы сверху и снизу */
 .block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
     max-width: 1450px;
 }
 
