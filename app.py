@@ -34,6 +34,21 @@ st.markdown("""
 
 h1, h2, h3 {
     color: #AD6683;
+}/* Красивые карточки */
+div[data-testid="stMetric"] {
+    box-shadow: 0 4px 12px rgba(120, 160, 180, 0.12);
+    transition: 0.2s ease;
+}
+
+/* Карточки при наведении */
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(120, 160, 180, 0.2);
+}
+
+/* Разделители */
+hr {
+    border-color: #F8BBD0;
 }</style>
 """, unsafe_allow_html=True)
 import pandas as pd
