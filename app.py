@@ -320,6 +320,23 @@ div[data-testid="stBottom"] {
     font-size: 16px !important;
     white-space: pre-wrap !important;
 }
+/* Принудительно делаем весь текст отчётов оливковым */
+div[data-testid="stText"],
+div[data-testid="stText"] *,
+div[data-testid="stText"] pre,
+div[data-testid="stText"] code {
+    color: #59634C !important;
+    -webkit-text-fill-color: #59634C !important;
+    background: transparent !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+}
+
+/* Убираем белый фон у внутренних элементов */
+div[data-testid="stText"] pre,
+div[data-testid="stText"] code {
+    background-color: transparent !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
