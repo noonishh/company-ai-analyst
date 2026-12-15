@@ -100,6 +100,7 @@ SYSTEM_PROMPT = """
 
 
 
+
 async def ask_gemini_async(question, history=None):
     """Отправляет вопрос Gemini с историей и инструментами MCP."""
 
@@ -136,33 +137,17 @@ async def ask_gemini_async(question, history=None):
 
                     return response.text or "Gemini не вернул текстовый ответ."
 
-        except ExceptionGroup as error:
+        except ExceptionGroup:
             if attempt == 2:
-                return (
-                    "Gemini временно недоступен или перегружен. "
-                    "Подождите немного и попробуйте ещё раз."
-                )
+                return "Gemini временно недоступен. Попробуйте позже."
 
             await asyncio.sleep(2 ** (attempt + 1))
 
         except ServerError:
             if attempt == 2:
-                return (
-                    "Gemini временно недоступен или перегружен. "
-                    "Подождите немного и попробуйте ещё раз."
-                )
+                return "Gemini временно недоступен. Попробуйте позже."
 
             await asyncio.sleep(2 ** (attempt + 1))
-
-
-                except ServerError:
-                    if attempt == 2:
-                        return (
-                            "Сейчас Gemini перегружен. "
-                            "Подождите немного и попробуйте ещё раз."
-                        )
-
-                    await asyncio.sleep(2 ** (attempt + 1))
 
 
 
