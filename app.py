@@ -4,27 +4,36 @@ st.markdown("""
 <style>
 .stButton button {
     border-radius: 50px !important;
-    background-color: #f72585 !important;
-    color: white !important;
-    border: 2px solid #f72585 !important;
+    background-color: #F8BBD0 !important;
+    color: #49313B !important;
+    border: 1px solid #F48FB1 !important;
     padding: 12px 28px !important;
     font-weight: bold !important;
 }
+
 .stButton button:hover {
-    background-color: #c91870 !important;
-    color: white !important;
+    background-color: #F48FB1 !important;
+    color: #49313B !important;
 }
-/* Салатовые акценты */
+
 [data-testid="stMetric"] {
-    background-color: #e8ffb7;
-    border: 1px solid #b8e986;
+    background-color: #E1F5FE;
+    border: 1px solid #B3E5FC;
     border-radius: 22px;
     padding: 18px;
 }
 
-/* Цвет заголовков */
+[data-testid="stMetricValue"] {
+    color: #263746 !important;
+    font-weight: 700 !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #455A64 !important;
+}
+
 h1, h2, h3 {
-    color: #e60073;
+    color: #AD6683;
 }</style>
 """, unsafe_allow_html=True)
 import pandas as pd
