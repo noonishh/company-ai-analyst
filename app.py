@@ -155,11 +155,12 @@ hr {
 /* Адаптация под телефон */
 @media (max-width: 768px) {
 
-    .block-container {
-        padding-left: 1rem;
-        padding-right: 1rem;
-        padding-top: 1rem;
-    }
+.block-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.3rem !important;
+    padding-bottom: 0.3rem !important;
+}
 
     [data-testid="stHorizontalBlock"] {
         flex-direction: column !important;
