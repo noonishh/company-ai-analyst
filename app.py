@@ -26,7 +26,23 @@ st.markdown("""
     box-shadow: 0 5px 12px rgba(190, 120, 150, 0.20) !important;
     transition: all 0.25s ease !important;
 }
+/* Возвращаем нежно-голубой цвет */
+[data-testid="stMetric"] {
+    background: linear-gradient(145deg, #E1F5FE, #B3E5FC) !important;
+    border: 1px solid #B3E5FC !important;
+    border-radius: 24px !important;
+    padding: 20px !important;
+    box-shadow: 0 6px 16px rgba(100, 170, 200, 0.18) !important;
+}
 
+[data-testid="stMetricValue"] {
+    color: #263746 !important;
+    font-weight: 800 !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #455A64 !important;
+}
 /* Эффект при наведении */
 .stButton > button:hover {
     background: linear-gradient(145deg, #F8BBD0, #F48FB1) !important;
