@@ -28,9 +28,11 @@ import streamlit as st
 
 client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
+import sys
+
 server_params = StdioServerParameters(
-    command="py",
-    args=["-3.13", str(BASE_DIR / "server.py")]
+    command=sys.executable,
+    args=[str(BASE_DIR / "server.py")]
 )
 
 
