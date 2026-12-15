@@ -4,6 +4,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
+from google.genai.errors import ServerError
 from google.genai import _mcp_utils
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
