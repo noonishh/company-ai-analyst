@@ -152,15 +152,29 @@ hr {
     padding: 12px;
 }
 
+
+/* Отступы на компьютере */
+.block-container {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+}
+
+/* Верхняя панель */
+[data-testid="stHeader"] {
+    height: 12px !important;
+    min-height: 12px !important;
+    background: transparent !important;
+}
+
 /* Адаптация под телефон */
 @media (max-width: 768px) {
 
-.block-container {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: 0rem !important;
-    padding-bottom: 0rem !important;
-}
+    .block-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        padding-top: 12px !important;
+        padding-bottom: 12px !important;
+    }
 
     [data-testid="stHorizontalBlock"] {
         flex-direction: column !important;
@@ -194,26 +208,8 @@ hr {
         min-height: 54px !important;
     }
 }
-
-
-/* Одинаковые небольшие отступы сверху и снизу */
-[data-testid="stMainBlockContainer"] {
-    padding-top: 12px !important;
-    padding-bottom: 12px !important;
-}
-
-/* Дополнительное пространство внизу */
-[data-testid="stBottom"] {
-    padding-bottom: 12px !important;
-    background: transparent !important;
-}
-
-/* Верхняя панель */
-[data-testid="stHeader"] {
-    height: 12px !important;
-    min-height: 12px !important;
-    background: transparent !important;
-}
+</style>
+""", unsafe_allow_html=True)
 
 
 </style>
