@@ -14,28 +14,25 @@ st.markdown("""
 }
 
 /* Кнопки при наведении */
-.stButton button:hover {
-    background-color: #F48FB1 !important;
-    color: #49313B !important;
-}
-
-/* Голубые карточки */
-[data-testid="stMetric"] {
-    background-color: #E1F5FE !important;
-    border: 1px solid #B3E5FC !important;
-    border-radius: 22px !important;
-    padding: 18px !important;
-    box-shadow: 0 4px 12px rgba(120, 160, 180, 0.12);
-}
-
-/* Чёткие цифры */
-[data-testid="stMetricValue"] {
-    color: #263746 !important;
+/* Объёмные розовые кнопки */
+.stButton > button {
+    border-radius: 50px !important;
+    background: linear-gradient(145deg, #FCE4EC, #F8BBD0) !important;
+    color: #795064 !important;
+    border: 1px solid #F4B6CC !important;
+    padding: 10px 22px !important;
     font-weight: 700 !important;
+    min-height: 48px !important;
+    box-shadow: 0 5px 12px rgba(190, 120, 150, 0.20) !important;
+    transition: all 0.25s ease !important;
 }
 
-[data-testid="stMetricLabel"] {
-    color: #455A64 !important;
+/* Эффект при наведении */
+.stButton > button:hover {
+    background: linear-gradient(145deg, #F8BBD0, #F48FB1) !important;
+    color: #663B50 !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 18px rgba(190, 120, 150, 0.30) !important;
 }
 
 /* Заголовки */
