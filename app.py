@@ -304,6 +304,22 @@ div[data-testid="stBottom"] {
     outline: none !important;
     box-shadow: none !important;
 }
+/* Оливковый текст отчётов клиентов и задолженностей */
+[data-testid="stText"] {
+    color: #59634C !important;
+    background-color: transparent !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+}
+
+/* Цвет текста внутри блока отчётов */
+[data-testid="stText"] pre {
+    color: #59634C !important;
+    background-color: transparent !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    white-space: pre-wrap !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
