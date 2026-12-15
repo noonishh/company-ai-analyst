@@ -24,7 +24,9 @@ _mcp_utils._filter_to_supported_schema = _safe_filter
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
-client = genai.Client()
+import streamlit as st
+
+client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
 server_params = StdioServerParameters(
     command="py",
