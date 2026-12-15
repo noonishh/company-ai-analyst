@@ -98,6 +98,7 @@ SYSTEM_PROMPT = """
 """
 
 
+
 async def ask_gemini_async(question, history=None):
     """Отправляет вопрос Gemini с историей и инструментами MCP."""
 
@@ -108,7 +109,6 @@ async def ask_gemini_async(question, history=None):
     for message in history:
         role = message["role"]
         content = message["content"]
-
         conversation.append(f"{role}: {content}")
 
     conversation.append(f"user: {question}")
@@ -123,15 +123,27 @@ async def ask_gemini_async(question, history=None):
         async with ClientSession(read, write) as session:
             await session.initialize()
 
-            response = await client.aio.models.generate_content(
-                model="gemini-3.5-flash-lite",
-                contents=prompt,
-                config=genai.types.GenerateContentConfig(
-                    tools=[session]
-                )
-            )
+            for attempt in range(3):
+                try:
+                    response = await client.aio.models.generate_content(
+                        model="gemini-3.5-flash-lite",
+                        contents=prompt,
+                        config=genai.types.GenerateContentConfig(
+                            tools=[session]
+                        )
+                    )
 
-            return response.text or "Gemini не вернул текстовый ответ."
+                    return response.text or "Gemini не вернул текстовый ответ."
+
+                except ServerError:
+                    if attempt == 2:
+                        return (
+                            "Сейчас Gemini перегружен. "
+                            "Подождите немного и попробуйте ещё раз."
+                        )
+
+                    await asyncio.sleep(2 ** (attempt + 1))
+
 
 
 def ask_gemini(question, history=None):
