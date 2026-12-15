@@ -399,6 +399,7 @@ with left_col:
             st.info("График выручки пока недоступен.")
 
 
+
 # --------------------------------------------------
 # ПРАВАЯ ЧАСТЬ — ОТЧЁТЫ
 # --------------------------------------------------
@@ -411,160 +412,162 @@ with right_col:
 
         st.write("Выбери направление для анализа:")
 
+        # АНАЛИЗ ВЫРУЧКИ
         if st.button("📈 Анализ выручки", use_container_width=True):
-            st.session_state.revenue = not st.session_state.revenue
+            new_state = not st.session_state.revenue
 
+            for report in reports:
+                st.session_state[report] = False
+
+            st.session_state.revenue = new_state
+
+        if st.session_state.revenue:
+
+            st.subheader("📈 Отчёт по выручке")
+
+            try:
+                october = get_revenue_by_month("10")
+                november = get_revenue_by_month("11")
+
+                difference = november - october
+
+                report_col1, report_col2 = st.columns(2)
+
+                report_col1.metric("Октябрь", f"{october:,.0f} ₽")
+                report_col2.metric(
+                    "Ноябрь",
+                    f"{november:,.0f} ₽",
+                    f"{difference:+,.0f} ₽"
+                )
+
+                if october > 0:
+                    growth = difference / october * 100
+                    st.write(f"Изменение выручки: {growth:+.1f}%")
+
+                chart_data = pd.DataFrame({
+                    "Месяц": ["Октябрь", "Ноябрь"],
+                    "Выручка": [october, november]
+                })
+
+                st.bar_chart(
+                    chart_data,
+                    x="Месяц",
+                    y="Выручка"
+                )
+
+            except Exception as e:
+                st.error("Не удалось получить отчёт по выручке.")
+                st.exception(e)
+
+        st.divider()
+
+        # АНАЛИЗ ЗАДОЛЖЕННОСТЕЙ
         if st.button("💰 Анализ задолженностей", use_container_width=True):
-            st.session_state.debts = not st.session_state.debts
+            new_state = not st.session_state.debts
 
+            for report in reports:
+                st.session_state[report] = False
+
+            st.session_state.debts = new_state
+
+        if st.session_state.debts:
+
+            st.subheader("💰 Отчёт по задолженностям")
+
+            try:
+                output = StringIO()
+
+                with redirect_stdout(output):
+                    analyze_debts()
+
+                st.text(output.getvalue())
+
+            except Exception as e:
+                st.error("Не удалось сформировать отчёт по задолженностям.")
+                st.exception(e)
+
+        st.divider()
+
+        # АНАЛИЗ КЛИЕНТОВ
         if st.button("👥 Анализ клиентов", use_container_width=True):
-            st.session_state.customers = not st.session_state.customers
+            new_state = not st.session_state.customers
 
+            for report in reports:
+                st.session_state[report] = False
+
+            st.session_state.customers = new_state
+
+        if st.session_state.customers:
+
+            st.subheader("👥 Отчёт по клиентам")
+
+            try:
+                output = StringIO()
+
+                with redirect_stdout(output):
+                    compare_customers()
+
+                st.text(output.getvalue())
+
+            except Exception as e:
+                st.error("Не удалось сформировать отчёт по клиентам.")
+                st.exception(e)
+
+        st.divider()
+
+        # АНАЛИЗ ТОВАРОВ
         if st.button("📦 Анализ товаров", use_container_width=True):
-            st.session_state.products = not st.session_state.products
+            new_state = not st.session_state.products
 
+            for report in reports:
+                st.session_state[report] = False
 
-# --------------------------------------------------
-# ОТЧЁТ ПО ВЫРУЧКЕ
-# --------------------------------------------------
+            st.session_state.products = new_state
 
-if st.session_state.revenue:
+        if st.session_state.products:
 
-    st.divider()
-    st.header("📈 Отчёт по выручке")
+            st.subheader("📦 Отчёт по товарам")
 
-    try:
-        october = get_revenue_by_month("10")
-        november = get_revenue_by_month("11")
+            try:
+                results = analyze_products()
 
-        difference = november - october
+                if results:
 
-        report_col1, report_col2 = st.columns(2)
+                    df = pd.DataFrame(
+                        results,
+                        columns=[
+                            "Товар",
+                            "Продано единиц",
+                            "Выручка, руб."
+                        ]
+                    )
 
-        report_col1.metric(
-            "Октябрь",
-            f"{october:,.0f} ₽"
-        )
+                    st.dataframe(
+                        df,
+                        use_container_width=True
+                    )
 
-        report_col2.metric(
-            "Ноябрь",
-            f"{november:,.0f} ₽",
-            f"{difference:+,.0f} ₽"
-        )
+                    st.subheader("Выручка по товарам")
 
-        if october > 0:
-            growth = difference / october * 100
-            st.write(f"Изменение выручки: {growth:+.1f}%")
+                    st.bar_chart(
+                        df,
+                        x="Товар",
+                        y="Выручка, руб."
+                    )
 
-        chart_data = pd.DataFrame({
-            "Месяц": ["Октябрь", "Ноябрь"],
-            "Выручка": [october, november]
-        })
+                    best_product = df.iloc[0]
 
-        st.bar_chart(
-            chart_data,
-            x="Месяц",
-            y="Выручка"
-        )
+                    st.success(
+                        f"Лидер по выручке: {best_product['Товар']} "
+                        f"— {best_product['Выручка, руб.']:,.0f} ₽"
+                    )
 
-    except Exception as e:
-        st.error("Не удалось получить отчёт по выручке.")
-        st.exception(e)
+                else:
+                    st.info("Пока нет данных о продажах товаров.")
 
-
-# --------------------------------------------------
-# ОТЧЁТ ПО КЛИЕНТАМ
-# --------------------------------------------------
-
-if st.session_state.customers:
-
-    st.divider()
-    st.header("👥 Отчёт по клиентам")
-
-    try:
-        output = StringIO()
-
-        with redirect_stdout(output):
-            compare_customers()
-
-        st.text(output.getvalue())
-
-    except Exception as e:
-        st.error("Не удалось сформировать отчёт по клиентам.")
-        st.exception(e)
-
-
-# --------------------------------------------------
-# ОТЧЁТ ПО ЗАДОЛЖЕННОСТЯМ
-# --------------------------------------------------
-
-if st.session_state.debts:
-
-    st.divider()
-    st.header("💰 Отчёт по задолженностям")
-
-    try:
-        output = StringIO()
-
-        with redirect_stdout(output):
-            analyze_debts()
-
-        st.text(output.getvalue())
-
-    except Exception as e:
-        st.error("Не удалось сформировать отчёт по задолженностям.")
-        st.exception(e)
-
-
-# --------------------------------------------------
-# ОТЧЁТ ПО ТОВАРАМ
-# --------------------------------------------------
-
-if st.session_state.products:
-
-    st.divider()
-    st.header("📦 Отчёт по товарам")
-
-    try:
-        results = analyze_products()
-
-        if results:
-
-            df = pd.DataFrame(
-                results,
-                columns=[
-                    "Товар",
-                    "Продано единиц",
-                    "Выручка, руб."
-                ]
-            )
-
-            st.dataframe(
-                df,
-                use_container_width=True
-            )
-
-            st.subheader("Выручка по товарам")
-
-            st.bar_chart(
-                df,
-                x="Товар",
-                y="Выручка, руб."
-            )
-
-            best_product = df.iloc[0]
-
-            st.success(
-                f"Лидер по выручке: {best_product['Товар']} "
-                f"— {best_product['Выручка, руб.']:,.0f} ₽"
-            )
-
-        else:
-            st.info("Пока нет данных о продажах товаров.")
-
-    except Exception as e:
-        st.error("Не удалось сформировать отчёт по товарам.")
-        st.exception(e)
+            except Exception as e:
+                st.error("Не удалось сформировать отчёт по товарам.")
+                st.exception(e)
 
 
 # --------------------------------------------------
