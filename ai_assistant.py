@@ -32,7 +32,8 @@ import sys
 
 server_params = StdioServerParameters(
     command=sys.executable,
-    args=[str(BASE_DIR / "server.py")]
+    args=[str(BASE_DIR / "server.py")],
+    cwd=str(BASE_DIR)
 )
 
 
