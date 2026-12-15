@@ -126,18 +126,22 @@ st.header("Аналитические инструменты")
 col1, col2 = st.columns(2)
 
 with col1:
-    if st.button("📈 Анализ выручки", use_container_width=True):
-        st.session_state.revenue = not st.session_state.revenue
+    with st.container(border=True):
+        st.markdown("### 📊 Финансы")
+        if st.button("📈 Анализ выручки", use_container_width=True):
+            st.session_state.revenue = not st.session_state.revenue
 
-    if st.button("👥 Анализ клиентов", use_container_width=True):
-        st.session_state.customers = not st.session_state.customers
+        if st.button("💰 Анализ задолженностей", use_container_width=True):
+            st.session_state.debts = not st.session_state.debts
 
 with col2:
-    if st.button("💰 Анализ задолженностей", use_container_width=True):
-        st.session_state.debts = not st.session_state.debts
+    with st.container(border=True):
+        st.markdown("### 👥 Продажи")
+        if st.button("👥 Анализ клиентов", use_container_width=True):
+            st.session_state.customers = not st.session_state.customers
 
-    if st.button("📦 Анализ товаров", use_container_width=True):
-        st.session_state.products = not st.session_state.products
+        if st.button("📦 Анализ товаров", use_container_width=True):
+            st.session_state.products = not st.session_state.products
 
 st.divider()
 
