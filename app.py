@@ -14,7 +14,18 @@ st.markdown("""
     background-color: #c91870 !important;
     color: white !important;
 }
-</style>
+/* Салатовые акценты */
+[data-testid="stMetric"] {
+    background-color: #e8ffb7;
+    border: 1px solid #b8e986;
+    border-radius: 22px;
+    padding: 18px;
+}
+
+/* Цвет заголовков */
+h1, h2, h3 {
+    color: #e60073;
+}</style>
 """, unsafe_allow_html=True)
 import pandas as pd
 
