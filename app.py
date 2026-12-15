@@ -13,7 +13,10 @@ from contextlib import redirect_stdout
 from io import StringIO
 
 
+# --------------------------------------------------
 # НАСТРОЙКИ СТРАНИЦЫ
+# --------------------------------------------------
+
 st.set_page_config(
     page_title="Company AI Analyst",
     page_icon="📊",
@@ -21,21 +24,31 @@ st.set_page_config(
 )
 
 
-# ДИЗАЙН И АДАПТАЦИЯ ПОД ТЕЛЕФОН
+# --------------------------------------------------
+# ДИЗАЙН
+# --------------------------------------------------
+
 st.markdown("""
 <style>
 
-/* Основные цвета */
+/* Основной фон */
 .stApp {
     background-color: #F0F0E7;
     color: #59634C;
 }
 
-/* Компактные отступы сверху и снизу */
+/* Основная область */
 .block-container {
-    padding-top: 0rem !important;
-    padding-bottom: 0rem !important;
     max-width: 1450px;
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* Верхняя панель */
+header[data-testid="stHeader"] {
+    background: #F0F0E7 !important;
 }
 
 /* Заголовки */
@@ -44,9 +57,23 @@ h1, h2, h3 {
     font-weight: 650 !important;
 }
 
+h1 {
+    font-size: 38px !important;
+}
+
+h2 {
+    font-size: 27px !important;
+}
+
+h3 {
+    font-size: 21px !important;
+}
+
+/* Обычный текст */
 p, label, li {
     color: #59634C;
     font-size: 16px;
+    line-height: 1.6;
 }
 
 /* Карточки показателей */
@@ -73,7 +100,7 @@ p, label, li {
     color: #59634C !important;
     border: 1px solid #C5D5E3 !important;
     border-radius: 16px !important;
-    min-height: 52px !important;
+    min-height: 54px !important;
     padding: 10px 18px !important;
     font-size: 16px !important;
     font-weight: 600 !important;
@@ -86,7 +113,7 @@ p, label, li {
     transform: translateY(-2px);
 }
 
-/* Контейнеры */
+/* Карточки и контейнеры */
 [data-testid="stVerticalBlockBorderWrapper"] {
     background: rgba(226, 232, 217, 0.55);
     border-radius: 22px;
@@ -104,8 +131,7 @@ hr {
     overflow: hidden;
 }
 
-
-/* Компактное поле Gemini */
+/* Поле Gemini */
 [data-testid="stChatInput"] {
     background: #DCE7F0 !important;
     border: 2px solid #B9CCDD !important;
@@ -114,7 +140,7 @@ hr {
     min-height: 68px !important;
 }
 
-/* Большой текст в поле */
+/* Текст внутри поля */
 [data-testid="stChatInput"] textarea {
     background: #59634C !important;
     color: #DCE7F0 !important;
@@ -126,7 +152,7 @@ hr {
     box-shadow: none !important;
 }
 
-/* Подсказка */
+/* Подсказка в поле */
 [data-testid="stChatInput"] textarea::placeholder {
     color: #DCE7F0 !important;
     opacity: 1 !important;
@@ -144,7 +170,6 @@ hr {
     box-shadow: none !important;
 }
 
-
 /* Сообщения чата */
 [data-testid="stChatMessage"] {
     background: rgba(220, 231, 240, 0.55);
@@ -152,21 +177,7 @@ hr {
     padding: 12px;
 }
 
-
-/* Отступы на компьютере */
-.block-container {
-    padding-top: 12px !important;
-    padding-bottom: 12px !important;
-}
-
-/* Верхняя панель */
-[data-testid="stHeader"] {
-    height: 12px !important;
-    min-height: 12px !important;
-    background: transparent !important;
-}
-
-/* Адаптация под телефон */
+/* Телефон */
 @media (max-width: 768px) {
 
     .block-container {
@@ -208,15 +219,14 @@ hr {
         min-height: 54px !important;
     }
 }
-</style>
-""", unsafe_allow_html=True)
-
 
 </style>
 """, unsafe_allow_html=True)
 
 
+# --------------------------------------------------
 # СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+# --------------------------------------------------
 
 reports = ["revenue", "customers", "debts", "products"]
 
@@ -234,9 +244,12 @@ if "quality_report" not in st.session_state:
     st.session_state.quality_report = None
 
 
+# --------------------------------------------------
 # ЗАГОЛОВОК
+# --------------------------------------------------
 
 st.title("Company AI Analyst")
+
 st.subheader("Панель управления бизнес-аналитикой")
 
 st.write(
@@ -247,12 +260,17 @@ st.write(
 st.divider()
 
 
-# ГЛАВНАЯ ПАНЕЛЬ: ДВЕ КОЛОНКИ
+# --------------------------------------------------
+# ГЛАВНАЯ ПАНЕЛЬ
+# ДВЕ РАВНЫЕ КОЛОНКИ
+# --------------------------------------------------
 
 left_col, right_col = st.columns(2, gap="large")
 
 
+# --------------------------------------------------
 # ЛЕВАЯ ЧАСТЬ — ПОКАЗАТЕЛИ
+# --------------------------------------------------
 
 with left_col:
 
@@ -260,8 +278,10 @@ with left_col:
 
         st.header("Показатели компании")
 
-        st.metric("Выручка", "247 500 ₽")
+        st.metric("Общая выручка", "247 500 ₽")
+
         st.metric("Задолженность", "50 000 ₽")
+
         st.metric("Количество клиентов", "3")
 
         st.divider()
@@ -283,11 +303,21 @@ with left_col:
                 y="Выручка"
             )
 
+            difference = november - october
+
+            if october > 0:
+                growth = difference / october * 100
+                st.write(
+                    f"Изменение выручки: {growth:+.1f}%"
+                )
+
         except Exception:
             st.info("График выручки пока недоступен.")
 
 
+# --------------------------------------------------
 # ПРАВАЯ ЧАСТЬ — ОТЧЁТЫ
+# --------------------------------------------------
 
 with right_col:
 
@@ -310,112 +340,152 @@ with right_col:
             st.session_state.products = not st.session_state.products
 
 
+# --------------------------------------------------
 # ОТЧЁТ ПО ВЫРУЧКЕ
+# --------------------------------------------------
 
 if st.session_state.revenue:
 
     st.divider()
     st.header("📈 Отчёт по выручке")
 
-    october = get_revenue_by_month("10")
-    november = get_revenue_by_month("11")
+    try:
+        october = get_revenue_by_month("10")
+        november = get_revenue_by_month("11")
 
-    difference = november - october
+        difference = november - october
 
-    report_col1, report_col2 = st.columns(2)
+        report_col1, report_col2 = st.columns(2)
 
-    report_col1.metric("Октябрь", f"{october:,.0f} ₽")
+        report_col1.metric(
+            "Октябрь",
+            f"{october:,.0f} ₽"
+        )
 
-    report_col2.metric(
-        "Ноябрь",
-        f"{november:,.0f} ₽",
-        f"{difference:+,.0f} ₽"
-    )
+        report_col2.metric(
+            "Ноябрь",
+            f"{november:,.0f} ₽",
+            f"{difference:+,.0f} ₽"
+        )
 
-    if october > 0:
-        growth = difference / october * 100
-        st.write(f"Изменение выручки: {growth:+.1f}%")
+        if october > 0:
+            growth = difference / october * 100
+            st.write(f"Изменение выручки: {growth:+.1f}%")
 
-    chart_data = pd.DataFrame({
-        "Месяц": ["Октябрь", "Ноябрь"],
-        "Выручка": [october, november]
-    })
+        chart_data = pd.DataFrame({
+            "Месяц": ["Октябрь", "Ноябрь"],
+            "Выручка": [october, november]
+        })
 
-    st.bar_chart(chart_data, x="Месяц", y="Выручка")
+        st.bar_chart(
+            chart_data,
+            x="Месяц",
+            y="Выручка"
+        )
+
+    except Exception as e:
+        st.error("Не удалось получить отчёт по выручке.")
+        st.exception(e)
 
 
+# --------------------------------------------------
 # ОТЧЁТ ПО КЛИЕНТАМ
+# --------------------------------------------------
 
 if st.session_state.customers:
 
     st.divider()
     st.header("👥 Отчёт по клиентам")
 
-    output = StringIO()
+    try:
+        output = StringIO()
 
-    with redirect_stdout(output):
-        compare_customers()
+        with redirect_stdout(output):
+            compare_customers()
 
-    st.text(output.getvalue())
+        st.text(output.getvalue())
+
+    except Exception as e:
+        st.error("Не удалось сформировать отчёт по клиентам.")
+        st.exception(e)
 
 
+# --------------------------------------------------
 # ОТЧЁТ ПО ЗАДОЛЖЕННОСТЯМ
+# --------------------------------------------------
 
 if st.session_state.debts:
 
     st.divider()
     st.header("💰 Отчёт по задолженностям")
 
-    output = StringIO()
+    try:
+        output = StringIO()
 
-    with redirect_stdout(output):
-        analyze_debts()
+        with redirect_stdout(output):
+            analyze_debts()
 
-    st.text(output.getvalue())
+        st.text(output.getvalue())
+
+    except Exception as e:
+        st.error("Не удалось сформировать отчёт по задолженностям.")
+        st.exception(e)
 
 
+# --------------------------------------------------
 # ОТЧЁТ ПО ТОВАРАМ
+# --------------------------------------------------
 
 if st.session_state.products:
 
     st.divider()
     st.header("📦 Отчёт по товарам")
 
-    results = analyze_products()
+    try:
+        results = analyze_products()
 
-    if results:
+        if results:
 
-        df = pd.DataFrame(
-            results,
-            columns=[
-                "Товар",
-                "Продано единиц",
-                "Выручка, руб."
-            ]
-        )
+            df = pd.DataFrame(
+                results,
+                columns=[
+                    "Товар",
+                    "Продано единиц",
+                    "Выручка, руб."
+                ]
+            )
 
-        st.dataframe(df, use_container_width=True)
+            st.dataframe(
+                df,
+                use_container_width=True
+            )
 
-        st.subheader("Выручка по товарам")
+            st.subheader("Выручка по товарам")
 
-        st.bar_chart(
-            df,
-            x="Товар",
-            y="Выручка, руб."
-        )
+            st.bar_chart(
+                df,
+                x="Товар",
+                y="Выручка, руб."
+            )
 
-        best_product = df.iloc[0]
+            best_product = df.iloc[0]
 
-        st.success(
-            f"Лидер по выручке: {best_product['Товар']} "
-            f"— {best_product['Выручка, руб.']:,.0f} ₽"
-        )
+            st.success(
+                f"Лидер по выручке: {best_product['Товар']} "
+                f"— {best_product['Выручка, руб.']:,.0f} ₽"
+            )
 
-    else:
-        st.info("Пока нет данных о продажах товаров.")
+        else:
+            st.info("Пока нет данных о продажах товаров.")
+
+    except Exception as e:
+        st.error("Не удалось сформировать отчёт по товарам.")
+        st.exception(e)
 
 
+# --------------------------------------------------
 # ПОЛНЫЙ АНАЛИЗ БИЗНЕСА
+# --------------------------------------------------
 
 st.divider()
 
@@ -442,35 +512,35 @@ with st.container(border=True):
 
                 st.session_state.quality_report = quality_report
 
-                if not quality_report["success"]:
+            if not quality_report["success"]:
 
-                    st.session_state.full_analysis = None
+                st.session_state.full_analysis = None
 
-                    st.error(
-                        "Обнаружены расхождения в данных. "
-                        "Полный анализ остановлен."
+                st.error(
+                    "Обнаружены расхождения в данных. "
+                    "Полный анализ остановлен."
+                )
+
+                for error in quality_report["errors"]:
+                    st.write("❌", error)
+
+            else:
+
+                with st.spinner(
+                    "Python проверил данные. Gemini готовит отчёт..."
+                ):
+
+                    analysis = ask_gemini(
+                        "Проведи полный анализ бизнеса по всем четырём направлениям. "
+                        "Обязательно используй все четыре MCP-инструмента. "
+                        "Покажи фактические показатели, найди сильные и слабые стороны "
+                        "и предложи практические рекомендации. "
+                        "Не путай выручку с поступлением денежных средств. "
+                        "Отделяй факты от предположений.",
+                        []
                     )
 
-                    for error in quality_report["errors"]:
-                        st.write("❌", error)
-
-                else:
-
-                    with st.spinner(
-                        "Python проверил данные. Gemini готовит отчёт..."
-                    ):
-
-                        analysis = ask_gemini(
-                            "Проведи полный анализ бизнеса по всем четырём направлениям. "
-                            "Обязательно используй все четыре MCP-инструмента. "
-                            "Покажи фактические показатели, найди сильные и слабые стороны "
-                            "и предложи практические рекомендации. "
-                            "Не путай выручку с поступлением денежных средств. "
-                            "Отделяй факты от предположений.",
-                            []
-                        )
-
-                        st.session_state.full_analysis = analysis
+                    st.session_state.full_analysis = analysis
 
         except Exception as e:
 
@@ -478,7 +548,9 @@ with st.container(border=True):
             st.exception(e)
 
 
+# --------------------------------------------------
 # РЕЗУЛЬТАТ ПРОВЕРКИ PYTHON
+# --------------------------------------------------
 
 if st.session_state.quality_report:
 
@@ -488,8 +560,9 @@ if st.session_state.quality_report:
     quality = st.session_state.quality_report
 
     if quality["success"]:
-        st.success("Python проверил данные. Расхождений не обнаружено.")
-
+        st.success(
+            "Python проверил данные. Расхождений не обнаружено."
+        )
     else:
         st.error("Python обнаружил ошибки в данных.")
 
@@ -504,7 +577,9 @@ if st.session_state.quality_report:
         st.warning(error)
 
 
+# --------------------------------------------------
 # РЕЗУЛЬТАТ ПОЛНОГО АНАЛИЗА GEMINI
+# --------------------------------------------------
 
 if st.session_state.full_analysis:
 
@@ -514,7 +589,9 @@ if st.session_state.full_analysis:
     st.markdown(st.session_state.full_analysis)
 
 
+# --------------------------------------------------
 # ЧАТ GEMINI
+# --------------------------------------------------
 
 st.divider()
 
@@ -526,7 +603,7 @@ st.write(
 )
 
 
-# ИСТОРИЯ ДИАЛОГА
+# История диалога
 
 for message in st.session_state.chat_history:
 
@@ -534,7 +611,7 @@ for message in st.session_state.chat_history:
         st.markdown(message["content"])
 
 
-# НОВЫЙ ВОПРОС
+# Новый вопрос
 
 question = st.chat_input("Напиши вопрос AI-аналитику...")
 
@@ -556,7 +633,10 @@ if question:
 
             try:
 
-                answer = ask_gemini(question, previous_history)
+                answer = ask_gemini(
+                    question,
+                    previous_history
+                )
 
                 st.markdown(answer)
 
@@ -575,12 +655,10 @@ if question:
                 st.exception(e)
 
 
-# ОЧИСТКА ИСТОРИИ
+# Очистка истории
 
 if st.session_state.chat_history:
 
     if st.button("Очистить историю диалога"):
-
         st.session_state.chat_history = []
         st.rerun()
-
