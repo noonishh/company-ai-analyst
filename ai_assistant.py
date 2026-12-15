@@ -99,6 +99,7 @@ SYSTEM_PROMPT = """
 
 
 
+
 async def ask_gemini_async(question, history=None):
     """Отправляет вопрос Gemini с историей и инструментами MCP."""
 
@@ -119,12 +120,12 @@ async def ask_gemini_async(question, history=None):
         + "\n".join(conversation)
     )
 
-    async with stdio_client(server_params) as (read, write):
-        async with ClientSession(read, write) as session:
-            await session.initialize()
+    for attempt in range(3):
+        try:
+            async with stdio_client(server_params) as (read, write):
+                async with ClientSession(read, write) as session:
+                    await session.initialize()
 
-            for attempt in range(3):
-                try:
                     response = await client.aio.models.generate_content(
                         model="gemini-3.5-flash-lite",
                         contents=prompt,
@@ -134,6 +135,25 @@ async def ask_gemini_async(question, history=None):
                     )
 
                     return response.text or "Gemini не вернул текстовый ответ."
+
+        except ExceptionGroup as error:
+            if attempt == 2:
+                return (
+                    "Gemini временно недоступен или перегружен. "
+                    "Подождите немного и попробуйте ещё раз."
+                )
+
+            await asyncio.sleep(2 ** (attempt + 1))
+
+        except ServerError:
+            if attempt == 2:
+                return (
+                    "Gemini временно недоступен или перегружен. "
+                    "Подождите немного и попробуйте ещё раз."
+                )
+
+            await asyncio.sleep(2 ** (attempt + 1))
+
 
                 except ServerError:
                     if attempt == 2:
