@@ -1,5 +1,21 @@
 
 import streamlit as st
+st.markdown("""
+<style>
+.stButton button {
+    border-radius: 50px !important;
+    background-color: #f72585 !important;
+    color: white !important;
+    border: 2px solid #f72585 !important;
+    padding: 12px 28px !important;
+    font-weight: bold !important;
+}
+.stButton button:hover {
+    background-color: #c91870 !important;
+    color: white !important;
+}
+</style>
+""", unsafe_allow_html=True)
 import pandas as pd
 
 from analytics import get_revenue_by_month
